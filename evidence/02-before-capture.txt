@@ -1,0 +1,6 @@
+Started: 2026-12-30T20:12:37.551939+07:00
+Working directory: C:\Users\Admin\AppData\Local\Temp\s13-ex06-ph6ccqz2\app
+$ node scripts/capture-responses.js before.txt
+Recorded 15 responses to before.txt
+
+Exit code: 0

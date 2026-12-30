@@ -1,0 +1,6 @@
+Started: 2026-12-30T20:15:04.246441+07:00
+Working directory: D:\Downloads\homework-session-13-bank\ex06\app
+$ node scripts/capture-responses.js after.txt
+Recorded 15 responses to after.txt
+
+Exit code: 0

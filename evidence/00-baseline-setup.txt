@@ -1,0 +1,11 @@
+Resubmission verification: 2026-12-30T20:12:35.710838+07:00
+Repository: D:\Downloads\homework-session-13-bank\ex06\app
+Isolated workspace: C:\Users\Admin\AppData\Local\Temp\s13-ex06-ph6ccqz2\app
+Baseline: f3a20329bffa7b1094c2318fdd99989e9b701ec5
+Existing refactor: ed69b923eddeeba027970a314957a84d19026f13
+
+$ git archive --format=tar --output=baseline.tar f3a20329bffa7b1094c2318fdd99989e9b701ec5
+Exit code: 0
+Extracted the tracked baseline into an isolated workspace.
+The before commands run on this unmodified baseline before the delegated refactor.
+The existing submitted source and Git history are preserved.

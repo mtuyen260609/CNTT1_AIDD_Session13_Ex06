@@ -1,0 +1,99 @@
+Started: 2026-12-30T20:18:36.051459+07:00
+Working directory: D:\Downloads\homework-session-13-bank\ex06\app
+$ git -c safe.directory=D:/Downloads/homework-session-13-bank/ex06/app show --format=fuller ed69b92 -- server/index.js
+commit ed69b923eddeeba027970a314957a84d19026f13
+Author:     Minh Tuyen <email_github_cua_ban@example.com>
+AuthorDate: Wed Dec 30 09:49:44 2026 +0700
+Commit:     Minh Tuyen <email_github_cua_ban@example.com>
+CommitDate: Wed Dec 30 09:49:44 2026 +0700
+
+    refactor: extract shared readJsonBody helper
+
+diff --git a/server/index.js b/server/index.js
+index 21453c7..c4e4164 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -37,6 +37,25 @@ const send = (response, status, body) => {
+   response.end(JSON.stringify(body));
+ };
+ 
++/**
++ * Read and parse a JSON request body; sends 400 and returns null on invalid JSON (or empty body unless allowEmpty is true).
++ */
++const readJsonBody = async (request, response, {allowEmpty = false} = {}) => {
++  let raw = '';
++  for await (const chunk of request) raw += chunk;
++  if (!raw.trim()) {
++    if (allowEmpty) return {};
++    send(response, 400, {error: 'Dữ liệu không hợp lệ'});
++    return null;
++  }
++  try {
++    return JSON.parse(raw) || {};
++  } catch {
++    send(response, 400, {error: 'Dữ liệu không hợp lệ'});
++    return null;
++  }
++};
++
+ const sendStatic = (response, filePath, headOnly) => {
+   const ext = extname(filePath).toLowerCase();
+   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+@@ -105,14 +124,8 @@ createServer(async (request, response) => {
+   }
+ 
+   if (request.method === 'POST' && url.pathname === '/api/bookings') {
+-    let raw = '';
+-    for await (const chunk of request) raw += chunk;
+-    let body;
+-    try {
+-      body = JSON.parse(raw) || {};
+-    } catch {
+-      return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
+-    }
++    const body = await readJsonBody(request, response);
++    if (!body) return;
+     const {
+       roomId,
+       owner,
+@@ -199,18 +212,9 @@ createServer(async (request, response) => {
+   const cancelMatch = url.pathname.match(/^\/api\/bookings\/(\d+)\/cancel$/);
+   if ((request.method === 'PATCH' || request.method === 'POST') && cancelMatch) {
+     const bookingId = Number(cancelMatch[1]);
+-    let raw = '';
+-    for await (const chunk of request) raw += chunk;
+-    let scope = 'single';
+-    if (raw.trim()) {
+-      let parsed;
+-      try {
+-        parsed = JSON.parse(raw);
+-      } catch {
+-        return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
+-      }
+-      if (parsed?.scope === 'following') scope = 'following';
+-    }
++    const body = await readJsonBody(request, response, {allowEmpty: true});
++    if (!body) return;
++    const scope = body.scope === 'following' ? 'following' : 'single';
+ 
+     const existing = db
+       .prepare('SELECT id, status, series_id AS seriesId, date, start_time AS startTime FROM bookings WHERE id = ?')
+@@ -249,14 +253,8 @@ createServer(async (request, response) => {
+   const rescheduleMatch = url.pathname.match(/^\/api\/bookings\/(\d+)\/reschedule$/);
+   if (request.method === 'PATCH' && rescheduleMatch) {
+     const bookingId = Number(rescheduleMatch[1]);
+-    let raw = '';
+-    for await (const chunk of request) raw += chunk;
+-    let payload;
+-    try {
+-      payload = (raw.trim() && JSON.parse(raw)) || {};
+-    } catch {
+-      return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
+-    }
++    const payload = await readJsonBody(request, response, {allowEmpty: true});
++    if (!payload) return;
+ 
+     const {startTime, endTime} = payload;
+     if (!isValidTimeRange(startTime, endTime)) {
+
+Exit code: 0

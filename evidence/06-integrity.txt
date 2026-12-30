@@ -1,0 +1,15 @@
+Baseline: f3a20329bffa7b1094c2318fdd99989e9b701ec5
+Existing refactor: ed69b923eddeeba027970a314957a84d19026f13
+Comparison uses archive bytes, Git blobs and SHA-256.
+Windows git archive uses CRLF; Git blob comparisons normalize only CRLF to LF.
+
+PASS: every original file except server/index.js is byte-for-byte unchanged from the baseline archive in the delegated workspace.
+PASS: agent refactor equals server/index.js in ed69b923eddeeba027970a314957a84d19026f13 after line-ending normalization.
+PASS: submitted server/index.js equals the verified agent output after line-ending normalization.
+PASS unchanged: scripts/capture-responses.js SHA256(LF)=5fa2e36135fd9a520c5c62177c2084507ccf8cec14c5f62a51ef2d5c735f59f7
+PASS unchanged: tests/booking.api.test.js SHA256(LF)=3b3e67da2e8a0039188c96e79adaf8a9fac443cbe341bcc773cf3dcf54791d42
+PASS unchanged: tests/date.test.js SHA256(LF)=26d6536d6eaea1ddfa5d58e04f772f5c06d829da152b587b75c72f1fdba3e2ca
+PASS unchanged: tests/safety.api.test.js SHA256(LF)=097475b2e2acdc4623835c2f0ea12b5e8e1f636917011d6c1252de4a2490bfee
+PASS unchanged: tests/server-helper.js SHA256(LF)=cf9bcabd5ae02e2af32dfcdf689cd65678be97bae13308ec62cc020b7fe042ee
+before.txt: bytes=2369 SHA256=7cb24225cb5f43dad016c0912fa0c462367968ecbe0a29eb7fc5b0a4fd456d0a
+after.txt: bytes=2369 SHA256=7cb24225cb5f43dad016c0912fa0c462367968ecbe0a29eb7fc5b0a4fd456d0a
